@@ -4,13 +4,13 @@ A 60 s / 60 fps film is 3,600 path-traced frames. On rented NVIDIA GPUs it is a 
 FACET needs nothing special: **any Ubuntu 22.04/24.04 server with an NVIDIA GPU and its driver.**
 
 **Real numbers from the example film:** 2× RTX 4090, 128 samples, 1080p. 3,600 frames in **56 minutes**. The full session
-including setup cost about 400 ₽ (≈ $5).
+including setup cost about $5.
 
 ## The universal recipe (any provider)
 
 ```bash
 # 1. on the server
-git clone https://github.com/<you>/facet && cd facet      # or upload the ZIP
+git clone https://github.com/shmidtqq65/facet && cd facet      # or upload the ZIP
 bash cloud/setup.sh                                        # 5-10 min: ffmpeg, Blender (bpy), checks the GPU
 .venv/bin/python facet.py estimate examples/chronograph/scene.py --price 0.35   # optional: time + cost
 bash cloud/film.sh examples/chronograph/scene.py           # starts in the background
@@ -30,18 +30,18 @@ and a shorter wait. 2-4× RTX 4090 is the sweet spot. Avoid H100/H200: great for
 
 ---
 
-## immers.cloud (pay in rubles, Mir cards)
+## Providers with a browser terminal (no SSH keys needed)
 
-1. *Мое облако* → *Создать*. Configuration **RTX4090** → `rtx4090-2.16.64.240` (2 GPUs, ≈ 170 ₽/h) or a 4-GPU option.
-2. Image: *Маркетплейс* → **CUDA** → *Ubuntu 24.04 CUDA*. Billing: *Посекундная оплата*.
-3. Key pair: add your own public key (`cat ~/.ssh/id_ed25519.pub`), or skip SSH entirely and use **JupyterLab** (step 5).
-4. Create and wait until the status is `ACTIVE`.
-5. **No SSH needed:** in the server card click **JupyterLab**. Upload the FACET ZIP into `/tmp` (upload button),
-   open *Terminal* and run:
+Many GPU clouds give every server a **JupyterLab** link. That is all you need:
+
+1. Create a server: 2-4× RTX 4090, an image with **Ubuntu + CUDA / NVIDIA driver**, per-second or hourly billing.
+2. Open **JupyterLab** from the server page. Upload the FACET ZIP into `/tmp` with the upload button (arrow icon).
+3. *File → New → Terminal* and run:
    ```bash
    cd ~ && cp /tmp/facet*.zip . && python3 -m zipfile -e facet*.zip . && cd facet* && bash cloud/setup.sh && bash cloud/film.sh examples/chronograph/scene.py
    ```
-6. Download the video from JupyterLab (right click → *Download*), then **delete** the server (trash icon in the list).
+4. Close the tab if you like: the render keeps going. Check progress later with `.venv/bin/python facet.py status out/chronograph`.
+5. Download the MP4 from JupyterLab (right click → *Download*), then **delete** the server.
 
 ## Vast.ai (pay with crypto or card, cheapest)
 

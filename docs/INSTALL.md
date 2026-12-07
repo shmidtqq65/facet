@@ -17,7 +17,7 @@ After installing, run `python3 facet.py doctor` inside the FACET folder. Every l
 3. **FACET.**
    ```bash
    cd ~/Downloads
-   git clone https://github.com/<you>/facet && cd facet
+   git clone https://github.com/shmidtqq65/facet && cd facet
    python3 -m pip install --user pillow numpy      # only needed for `facet cut`
    python3 facet.py doctor
    ```
@@ -55,7 +55,7 @@ sudo apt update && sudo apt install -y ffmpeg git python3-pip
 # Blender: download the Linux .tar.xz from https://www.blender.org/download/ into ~/Downloads, then:
 tar xf ~/Downloads/blender-*-linux-x64.tar.xz -C ~ && mv ~/blender-*-linux-x64 ~/blender
 # (or headless via pip, no GUI, perfect for servers: see cloud/setup.sh)
-git clone https://github.com/<you>/facet && cd facet
+git clone https://github.com/shmidtqq65/facet && cd facet
 python3 -m pip install --user pillow numpy
 python3 facet.py doctor
 ```

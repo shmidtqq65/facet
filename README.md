@@ -12,8 +12,7 @@ hero orbit, macro glide, profile, a clean exploded teardown and reassembly. Rend
   <a href="docs/INSTALL.md">Mac / Windows / Linux</a> ·
   <a href="docs/CLOUD.md">Cloud GPUs</a> ·
   <a href="skill/facet/SKILL.md">Claude Skill</a> ·
-  <a href="AGENTS.md">Codex · Cursor · Gemini</a> ·
-  <a href="README.ru.md">Русский</a>
+  <a href="AGENTS.md">Codex · Cursor · Gemini</a>
 </p>
 
 ---
@@ -43,7 +42,7 @@ You describe a product, or show a photo of one, to Claude or any other coding ag
 ## 60-second start
 
 ```bash
-git clone https://github.com/<you>/facet && cd facet
+git clone https://github.com/shmidtqq65/facet && cd facet
 python3 facet.py doctor                                   # finds Blender, ffmpeg, your GPU
 python3 facet.py check   examples/ring/scene.py           # validates the teardown (seconds)
 python3 facet.py still   examples/ring/scene.py --at macro
