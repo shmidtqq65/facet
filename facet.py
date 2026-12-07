@@ -105,7 +105,12 @@ def run_blender(args, extra, log=None, env=None, quiet=True):
 def parse_marker(out, key):
     for line in out.splitlines():
         if line.startswith('FACET ' + key + ' '):
-            return line[len('FACET ' + key + ' '):]
+            v = line[len('FACET ' + key + ' '):]
+            if key == 'DEVICE':
+                kind, _, names = v.partition(' [')
+                names = names.rstrip(']').replace("'", '')
+                return kind + (f' ({names})' if names else '')
+            return v
     return None
 
 
@@ -240,7 +245,7 @@ def render_film(a, seconds, fps, samples, res, outdir, label):
     for f in glob.glob(os.path.join(logs, 'worker*.log')):
         d = parse_marker(open(f, errors='ignore').read(), 'DEVICE')
         if d:
-            dev = d.split(' [')[0]
+            dev = d.split(' (')[0]
     say('  [3/4] encoding', 'd')
     video = os.path.join(outdir, f'{name}_{fps}fps.mp4')
     encode(frames_dir, fps, seconds, video)
